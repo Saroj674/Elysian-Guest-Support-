@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Hotel Complaint Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+            background: #f9f9f9;
+        }
+        h1 {
+            color: #333;
+        }
+        select, button {
+            padding: 12px;
+            font-size: 16px;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #25D366;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1ebe5d;
+        }
+        .qr-container {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hotel Complaint Portal</h1>
+    <p>Please select your complaint type:</p>
+
+    <select id="complaintType">
+        <option value="Room Cleanliness">Room Cleanliness</option>
+        <option value="WiFi Issue">WiFi Issue</option>
+        <option value="Food Quality">Food Quality</option>
+        <option value="Room Service">Room Service</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <br>
+    <button onclick="sendComplaint()">Raise Complaint on WhatsApp</button>
+
+    <div class="qr-container" id="qrCode"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script>
+        const phoneNumber = "919641297733"; // Your WhatsApp number
+
+        function sendComplaint() {
+            let complaint = document.getElementById("complaintType").value;
+            let message = `Hello, I want to raise a complaint about: ${complaint}`;
+            let url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, "_blank");
+        }
+
+        function generateQR() {
+            let complaint = document.getElementById("complaintType").value;
+            let message = `Hello, I want to raise a complaint about: ${complaint}`;
+            let url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+            let qr = new QRious({
+                element: document.getElementById('qrCode'),
+                value: url,
+                size: 200
+            });
+        }
+
+        document.getElementById("complaintType").addEventListener("change", generateQR);
+        window.onload = generateQR; // Generate QR when page loads
+    </script>
+</body>
+</html>
